@@ -117,6 +117,7 @@ install(DIRECTORY ${LIBCAMERA_INSTALL_DIR}/${LIBCAMERA_OPTDIR}/
 ament_environment_hooks(
   env-hooks/${PROJECT_NAME}_library_path.dsv.in
   env-hooks/${PROJECT_NAME}_pkg_config_path.dsv.in
+  env-hooks/${PROJECT_NAME}_pkg_config_path.sh.in
 )
 
 ament_export_libraries(
