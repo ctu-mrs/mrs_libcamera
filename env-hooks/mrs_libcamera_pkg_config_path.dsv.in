@@ -1,0 +1,1 @@
+prepend-non-duplicate-if-exists;PKG_CONFIG_PATH;@LIBCAMERA_LIBDIR@/pkgconfig
