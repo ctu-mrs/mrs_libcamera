@@ -57,7 +57,7 @@ find_package(ament_cmake REQUIRED)
 
 ExternalProject_Add(libcamera_source
   GIT_REPOSITORY      https://github.com/raspberrypi/libcamera.git
-  GIT_TAG             v0.7.0+rpt20260205
+  GIT_TAG             v0.8.0+rpt20261104
   GIT_SHALLOW         ON
   CONFIGURE_COMMAND   meson setup build ../libcamera_source --prefix ${CMAKE_INSTALL_PREFIX} --libdir ${LIBCAMERA_LIBDIR} --libexecdir ${LIBCAMERA_OPTDIR}/libexec --datadir ${LIBCAMERA_OPTDIR}/share --includedir ${LIBCAMERA_INCLUDEDIR} --buildtype ${MESON_BUILD_TYPE} --auto-features=disabled
   -Dpipelines=rpi/pisp
