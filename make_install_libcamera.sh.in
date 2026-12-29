@@ -1,6 +1,17 @@
 #!/bin/sh
 
+set -e
+
 DESTDIR=@LIBCAMERA_INSTALL_PREFIX@ meson install -C build
+
+# Strip the IPA modules like dh_strip and sign them again. Otherwise dh_strip breaks the signature
+# and libcamera runs them in a separate process.
+if [ "@MESON_BUILD_TYPE@" = "release" ]; then
+  for module in @LIBCAMERA_INSTALL_DIR@/@LIBCAMERA_LIBDIR@/libcamera/ipa/*.so; do
+    @CMAKE_STRIP@ --remove-section=.comment --remove-section=.note --strip-unneeded "$module"
+    ../libcamera_source/src/ipa/ipa-sign.sh build/src/ipa-priv-key.pem "$module" "$module.sign"
+  done
+fi
 
 cp -r @LIBCAMERA_INSTALL_DIR@/* @CMAKE_CURRENT_BINARY_DIR@
 cp -r @LIBCAMERA_INSTALL_DIR@/@LIBCAMERA_INCLUDEDIR@/libcamera/libcamera @PROJECT_SOURCE_DIR@/include
