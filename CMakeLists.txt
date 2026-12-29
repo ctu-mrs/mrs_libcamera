@@ -57,7 +57,7 @@ find_package(ament_cmake REQUIRED)
 
 ExternalProject_Add(libcamera_source
   GIT_REPOSITORY      https://github.com/raspberrypi/libcamera.git
-  GIT_TAG             v0.7.0+rpt20260205
+  GIT_TAG             v0.8.0+rpt20261104
   GIT_SHALLOW         ON
   CONFIGURE_COMMAND   meson setup build ../libcamera_source --prefix ${CMAKE_INSTALL_PREFIX} --libdir ${LIBCAMERA_LIBDIR} --libexecdir ${LIBCAMERA_OPTDIR}/libexec --datadir ${LIBCAMERA_OPTDIR}/share --includedir ${LIBCAMERA_INCLUDEDIR} --buildtype ${MESON_BUILD_TYPE} --auto-features=disabled
   -Dpipelines=rpi/pisp
@@ -111,11 +111,14 @@ install(TARGETS libcamera EXPORT export_${PROJECT_NAME}
 install(DIRECTORY ${LIBCAMERA_INSTALL_DIR}/${LIBCAMERA_OPTDIR}/
   DESTINATION ${LIBCAMERA_OPTDIR}
   USE_SOURCE_PERMISSIONS
-  PATTERN pkgconfig EXCLUDE
   REGEX "/include/libpisp$" EXCLUDE
 )
 
-ament_environment_hooks(env-hooks/${PROJECT_NAME}_library_path.dsv.in)
+ament_environment_hooks(
+  env-hooks/${PROJECT_NAME}_library_path.dsv.in
+  env-hooks/${PROJECT_NAME}_pkg_config_path.dsv.in
+  env-hooks/${PROJECT_NAME}_pkg_config_path.sh.in
+)
 
 ament_export_libraries(
   ${LIBRARIES}
